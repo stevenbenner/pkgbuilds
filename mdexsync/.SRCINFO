@@ -1,14 +1,16 @@
 pkgbase = mdexsync
 	pkgdesc = MangaDex download and synchronization tool.
-	pkgver = 1.1
+	pkgver = 1.2
 	pkgrel = 1
 	url = https://github.com/stevenbenner/mdexsync
 	arch = any
-	license = Apache
+	license = Apache-2.0
+	makedepends = git
+	depends = bash
 	depends = curl
 	depends = diffutils
 	depends = jq
-	source = mdexsync-1.1.tar.gz::https://github.com/stevenbenner/mdexsync/archive/refs/tags/v1.1.tar.gz
-	b2sums = 69a42269b2fe75012177c058f1c5a7c6bd949669e1f09d08a947ea4882c024e0d57e20200aa9fa189fa476dca903f851cc5be7aadd59ee1ebfd04d71ecc831aa
+	source = git+https://github.com/stevenbenner/mdexsync.git#tag=v1.2
+	b2sums = 7026596a48cbc5ce966e7eb931a95a2b7b2eb3f9a27c80575d8b7155842fa1ac8d092a93f496140ba64cfc7741ada10177b213e34d9ba0905222a0156b8370e2
 
 pkgname = mdexsync

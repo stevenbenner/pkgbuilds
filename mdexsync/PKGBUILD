@@ -1,17 +1,18 @@
 # Maintainer: Steven Benner
 
 pkgname='mdexsync'
-pkgver='1.1'
+pkgver='1.2'
 pkgrel=1
 pkgdesc='MangaDex download and synchronization tool.'
 arch=('any')
 url="https://github.com/stevenbenner/$pkgname"
-license=('Apache')
-depends=('curl' 'diffutils' 'jq')
-source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-b2sums=('69a42269b2fe75012177c058f1c5a7c6bd949669e1f09d08a947ea4882c024e0d57e20200aa9fa189fa476dca903f851cc5be7aadd59ee1ebfd04d71ecc831aa')
+license=('Apache-2.0')
+depends=('bash' 'curl' 'diffutils' 'jq')
+makedepends=('git')
+source=("git+$url.git#tag=v$pkgver")
+b2sums=('7026596a48cbc5ce966e7eb931a95a2b7b2eb3f9a27c80575d8b7155842fa1ac8d092a93f496140ba64cfc7741ada10177b213e34d9ba0905222a0156b8370e2')
 
 package() {
-	cd "$pkgname-$pkgver"
+	cd "$pkgname"
 	make PREFIX=/usr DESTDIR="$pkgdir" install
 }
